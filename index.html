@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lab4</title>
+<script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body>
+<section class="py-16 text-center ">
+<!--Exericse1-->
+<h1 class="text-4xl font-bold">Finding Leap Year</h1><br>
+<h2 id="year" class="text-2xl" >Click button below to check if it is leap year </h2><br>
+<button class="bg-pink-500 text-white px-24 py-3 rounded-md transform transition duration-500 hover:-translate-y-1 hover:shadow-2xl" onclick="Leapyear()">Click</button><br><br>
+
+<!--Exercise2-->
+<h1 class="text-4xl font-bold">Click To Print Color</h1><br>
+<button class="bg-pink-500 text-white px-24 py-3 rounded-md transform transition duration-500 hover:-translate-y-1 hover:shadow-2xl" onclick="printcolor()">Click</button><br><br>
+<h1 id="myColor" class="text-2xl"></h1>
+
+</section>
+
+
+<script>
+    function Leapyear(){
+        let result;
+        let year = prompt("Please enter the year you want to check", "2026");
+        if (year == null || year == "") {
+            result = "User cancelled the prompt.";
+        }else if(year%400 == 0){
+            result = year + " is a leap year";
+        }else if(year%100 == 0){
+            result= year + " is not a leap year";
+        }else if(year%4 == 0){
+            result = year + " is a leap year";
+        }else{
+            result= year + " is not a leap year";
+        }
+        document.getElementById("year").innerHTML= result;
+    }
+
+    function printcolor(){
+
+        <!--Sample array-->
+        let myColor = ["Red", "Green", "White", "Black"];
+        // Variable to store result
+        let result = "";
+        // Loop through array
+        for (let i = 0; i < myColor.length; i++) {
+            result += myColor[i];
+            // Add comma if it's not the last element
+            if (i < myColor.length - 1) {
+                result += ",";
+            }
+        }
+        // Print result
+        console.log(result);
+        myColor = document.getElementById("myColor");
+        myColor.innerHTML = "Here are some color: "+ result;
+    }
+    function greeting(){
+        
+    }
+
+
+    
+
+
+</script>
+
+
+
+
+</body>
